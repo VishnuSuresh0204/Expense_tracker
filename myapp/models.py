@@ -345,3 +345,63 @@ class Notification(models.Model):
 
     def __str__(self):
         return self.title
+
+
+# ==========================================
+# FINANCIAL REPORT
+# ==========================================
+
+class FinancialReport(models.Model):
+
+    REPORT_TYPE_CHOICES = [
+        ('daily', 'Daily Report'),
+        ('weekly', 'Weekly Report'),
+        ('monthly', 'Monthly Report'),
+        ('yearly', 'Yearly Report'),
+        ('custom', 'Custom Date Report'),
+    ]
+
+    user = models.ForeignKey(
+        UserRegistration,
+        on_delete=models.CASCADE,
+        related_name='financial_reports'
+    )
+
+    report_type = models.CharField(
+        max_length=20,
+        choices=REPORT_TYPE_CHOICES
+    )
+
+    title = models.CharField(max_length=200)
+
+    start_date = models.DateField()
+    end_date = models.DateField()
+
+    total_income = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        default=0
+    )
+
+    total_expense = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        default=0
+    )
+
+    total_savings = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        default=0
+    )
+
+    report_file = models.FileField(
+        upload_to='financial_reports/',
+        blank=True,
+        null=True
+    )
+
+    generated_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
